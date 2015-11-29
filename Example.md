@@ -33,14 +33,14 @@ def create_sleeper(t, id):
         system('touch %s' % fn(self.name))
     return func
 
-def create(n=1, t=0.1):
+def create(n, t):
     for i in xrange(n):
         yield create_sleeper(t, i)
 
 def main():
     wf = PypeThreadWorkflow()
-    wf.addTasks(list(create(n=200, t=1)))
-    wf.refreshTargets(updateFreq = 1)
+    wf.addTasks(list(create(n=40, t=1)))
+    wf.refreshTargets(updateFreq=1, exitOnFailure=True)
 
 main()
 ```
