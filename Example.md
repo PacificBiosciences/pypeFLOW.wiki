@@ -20,20 +20,26 @@ def system(call, check=False):
         log.debug(msg)
     return rc
 
-def create():
-    foo = makePypeLocalFile(os.path.join('.', "foo"))
+def create_sleeper(t, id):
+    foo = makePypeLocalFile(os.path.join('.', 'foo-{}'.format(id)))
 
     @PypeTask(inputs = [],
-              outputs =  {"name": foo},
+              outputs =  {'name': foo},
               TaskType = PypeThreadTaskBase,
-              URL = "task://localhost/func" )
+              URL = 'task://localhost/func/{}'.format(id))
     def func(self):
-        system("touch %s" % fn(self.name))
+        log.debug('Sleeping for {} seconds.'.format(t))
+        time.sleep(t)
+        system('touch %s' % fn(self.name))
     return func
+
+def create(n=1, t=0.1):
+    for i in xrange(n):
+        yield create_sleeper(t, i)
 
 def main():
     wf = PypeThreadWorkflow()
-    wf.addTasks([create()])
+    wf.addTasks(list(create(n=200, t=1)))
     wf.refreshTargets(updateFreq = 1)
 
 main()
