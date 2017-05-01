@@ -14,7 +14,7 @@ job_queue = /bin/bash -c "${CMD}" > "${STDOUT_FILE}" 2> "${STDERR_FILE}"
 ```
 
 For other calls, simply change `job_queue = ...`.
-### qsub
+### SGE/qsub
 ```ini
 job_queue =  qsub -S /bin/bash -sync y -V -q myqueue -N ${JOB_ID}
   -o "${STDOUT_FILE}"
@@ -22,11 +22,21 @@ job_queue =  qsub -S /bin/bash -sync y -V -q myqueue -N ${JOB_ID}
   -pe smp ${NPROC}
   "${CMD}"
 ```
-
-### sbatch
+### LSF
 ```ini
-job_queue = sbatch -p myqueue -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${CMD}
+job_queue = qsub -K -q myqueue -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${CMD}
 ```
+The `-K` will make it a blocking call.
+
+### PBS
+Include `-W block=T` or `-W block=true`
+
+### Slurm/sbatch
+Try using `srun` instead of `sbatch`.
+```ini
+job_queue = srun -p myqueue -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${CMD}
+```
+(untested)
 
 ## Running on a local disk
 ```ini
