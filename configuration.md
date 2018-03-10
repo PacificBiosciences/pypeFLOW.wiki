@@ -53,6 +53,7 @@ job_queue = srun -p myqueue -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${C
 ```
 (untested)
 
+## Other configurables
 ## Running on a local disk
 ```ini
 use_tmpdir = true
