@@ -49,7 +49,13 @@ Include `-W block=T` or `-W block=true`
 ### Slurm/sbatch
 Try using `srun` instead of `sbatch`.
 ```ini
-job_queue = srun -p myqueue -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${CMD}
+job_queue = srun --wait -p myqueue  \
+    -J ${JOB_ID}             \
+    -o ${STDOUT_FILE}        \
+    -e ${STDERR_FILE}        \
+    --mem-per-cpu=${MB}M     \
+    --cpus-per-task=${NPROC} \
+    ${CMD}
 ```
 (untested)
 
