@@ -14,7 +14,7 @@ The following variables will be substituted into your string (based on conventio
 * `${STDOUT_FILE}` -- path to write stdout
 * `${STDERR_FILE}` -- path to write stderr
 * `${NPROC}` -- number of processors per job
-* `${MB} -- maximum MegaBytes of RAM *per processor* (total is NPROC x MB)
+* `${MB}` -- maximum MegaBytes of RAM *per processor* (total is NPROC x MB)
 
 ### local
 To force everything to run locally, just "submit" to "bash":
