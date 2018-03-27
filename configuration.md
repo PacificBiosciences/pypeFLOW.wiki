@@ -1,4 +1,4 @@
-# (Work in Progress, for pypeflow-2.0.0)
+# Job submission options (pypeflow>=2.0.0)
 You are probably using **pypeFLOW** via **FALCON**. You can learn about FALCON pypeflow-configuration in the [FALCON wiki](https://github.com/PacificBiosciences/FALCON/wiki/Configuration).
 
 The most important configuration is for job-distribution, via one of our "Process-Watchers".
