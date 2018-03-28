@@ -37,6 +37,8 @@ job_queue =  qsub -S /bin/bash -sync y -V -q myqueue
 ```
 The `-sync y` makes it a blocking call.
 
+(Note: `-l h_vmem=` and `-l mem=` are problematic on some systems. YMMV.)
+
 ### LSF
 ```ini
 job_queue = qsub -K -q myqueue -J ${JOB_NAME} -o ${JOB_STDOUT} -e ${JOB_STDERR} ${JOB_SCRIPT}
