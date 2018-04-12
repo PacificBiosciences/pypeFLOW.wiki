@@ -59,7 +59,10 @@ job_queue = srun --wait -p myqueue  \
     --cpus-per-task=${NPROC} \
     ${JOB_SCRIPT}
 ```
-(untested)
+Other possible flags (and maybe via sbatch):
+```ini
+--time=3-0
+```
 
 ## Other configurables
 ## Running on a local disk
