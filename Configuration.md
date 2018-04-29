@@ -20,14 +20,13 @@ The following variables will be substituted into your string (based on conventio
 To force everything to run locally, just "submit" to "bash":
 ```ini
 pwatcher_type = blocking
-job_type = string
-job_queue = /bin/bash -c "${JOB_SCRIPT}" > "${JOB_STDOUT}" 2> "${JOB_STDERR}"
+submit = /bin/bash -c "${JOB_SCRIPT}" > "${JOB_STDOUT}" 2> "${JOB_STDERR}"
 ```
 
 ### SGE/qsub
 This should be familiar to anyone who uses **qsub** regularly.
 ```ini
-job_queue =  qsub -S /bin/bash -sync y -V -q myqueue
+submit =  qsub -S /bin/bash -sync y -V -q myqueue
   -N ${JOB_NAME}        \
   -o "${JOB_STDOUT}" \
   -e "${JOB_STDERR}" \
@@ -41,7 +40,7 @@ The `-sync y` makes it a blocking call.
 
 ### LSF
 ```ini
-job_queue = qsub -K -q myqueue -J ${JOB_NAME} -o ${JOB_STDOUT} -e ${JOB_STDERR} ${JOB_SCRIPT}
+submit = qsub -K -q myqueue -J ${JOB_NAME} -o ${JOB_STDOUT} -e ${JOB_STDERR} ${JOB_SCRIPT}
 ```
 The `-K` will make it a blocking call.
 
@@ -51,7 +50,7 @@ Include `-W block=T` or `-W block=true`
 ### Slurm/sbatch
 Try using `srun` instead of `sbatch`.
 ```ini
-job_queue = srun --wait -p myqueue  \
+submit = srun --wait -p myqueue  \
     -J ${JOB_NAME}             \
     -o ${JOB_STDOUT}        \
     -e ${JOB_STDERR}        \
