@@ -38,6 +38,14 @@ The `-sync y` makes it a blocking call.
 
 (Note: `-l h_vmem=` and `-l mem=` are problematic on some systems. YMMV.)
 
+### hermit
+```ini
+submit = hermit qsub 
+  -N ${JOB_NAME} \
+  -l nprocs=${NPROC}:mem=${MB} \
+  -v ${env} \
+  ${JOB_SCRIPT}
+```
 ### LSF
 ```ini
 submit = qsub -K -q myqueue -J ${JOB_NAME} -o ${JOB_STDOUT} -e ${JOB_STDERR} ${JOB_SCRIPT}
