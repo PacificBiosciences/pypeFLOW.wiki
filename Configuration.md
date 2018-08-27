@@ -58,7 +58,7 @@ Include `-W block=T` or `-W block=true`
 ### Slurm/sbatch
 Try using `srun` instead of `sbatch`.
 ```ini
-submit = srun --wait -p myqueue  \
+submit = srun --wait=0 -p myqueue  \
     -J ${JOB_NAME}             \
     -o ${JOB_STDOUT}        \
     -e ${JOB_STDERR}        \
