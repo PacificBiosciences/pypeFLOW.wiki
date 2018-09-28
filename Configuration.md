@@ -55,7 +55,7 @@ The `-K` will make it a blocking call.
 ### PBS
 Include `-W block=T` or `-W block=true`
 
-(If you cannot use blocking mode, then you might be able to rely on `qdel ${JOB_ID}`, which we will try to fill-in from the result of `qsub`. This is experimental, as we cannot test PBS ourselves.)
+(If you cannot use blocking mode, then you might be able to rely on `qdel ${JOB_NUM}`, which we will try to fill-in from the result of `qsub`. This is experimental, as we cannot test PBS ourselves.)
 
 ### Slurm/sbatch
 Try using `srun` instead of `sbatch`.
