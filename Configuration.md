@@ -48,7 +48,7 @@ submit = hermit qsub
 ```
 ### LSF
 ```ini
-submit = qsub -K -q myqueue -J ${JOB_NAME} -o ${JOB_STDOUT} -e ${JOB_STDERR} ${JOB_SCRIPT}
+submit = bsub -K -q myqueue -J ${JOB_NAME} -o ${JOB_STDOUT} -e ${JOB_STDERR} ${JOB_SCRIPT}
 ```
 The `-K` will make it a blocking call.
 
