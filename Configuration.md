@@ -71,7 +71,9 @@ submit = srun --wait=0 -p myqueue  \
 Other possible flags (and maybe via sbatch):
 ```ini
 --time=3-0
+--ntasks 1 --exclusive
 ```
+* https://github.com/PacificBiosciences/pbbioconda/issues/109#issuecomment-477497638
 
 ## Other configurables
 ## Running on a local disk
