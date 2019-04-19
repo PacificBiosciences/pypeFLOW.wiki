@@ -22,6 +22,13 @@ To force everything to run locally, just "submit" to "bash":
 pwatcher_type = blocking
 submit = /bin/bash -c "${JOB_SCRIPT}" > "${JOB_STDOUT}" 2> "${JOB_STDERR}"
 ```
+Or to combine everything into the top stderr/stdout:
+```ini
+pwatcher_type = blocking
+job_queue = bash -C ${CMD}
+# By dropping STD*_FILE, we see all output on the console.
+# That helps debugging in TravisCI/Bamboo.
+```
 
 ### SGE/qsub
 This should be familiar to anyone who uses **qsub** regularly.
